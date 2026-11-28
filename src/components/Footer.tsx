@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { ArrowUpRight, Mail, MapPin, ChevronUp } from "lucide-react";
+import {
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  ChevronUp,
+  ChevronRight,
+} from "lucide-react";
 
 const footerGroups = [
   {
@@ -188,7 +194,7 @@ const Footer = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            {socialLinks.map(({ label, href, icon: Icon }) => (
+            {socialLinks.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
@@ -197,7 +203,8 @@ const Footer = () => {
                 aria-label={label}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-panel text-content-secondary transition-all duration-300 hover:-translate-y-1 hover:border-line-brand hover:bg-panel-hover hover:text-content"
               >
-                <Icon size={17} />
+                {/* Add type  */}
+                <ChevronRight size={17} />
               </a>
             ))}
           </div>
