@@ -1,11 +1,4 @@
-import { useState } from "react";
-import {
-  ArrowUpRight,
-  Mail,
-  MapPin,
-  ChevronUp,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowUpRight, ChevronUp } from "lucide-react";
 
 const footerGroups = [
   {
@@ -35,37 +28,37 @@ const footerGroups = [
   },
 ];
 
-const socialLinks = [
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/",
-    icon: "Linkedin",
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/",
-    icon: "Instagram",
-  },
-  {
-    label: "Twitter",
-    href: "https://x.com/",
-    icon: "Twitter",
-  },
-];
+// const socialLinks = [
+//   {
+//     label: "LinkedIn",
+//     href: "https://www.linkedin.com/",
+//     icon: "Linkedin",
+//   },
+//   {
+//     label: "Instagram",
+//     href: "https://www.instagram.com/",
+//     icon: "Instagram",
+//   },
+//   {
+//     label: "Twitter",
+//     href: "https://x.com/",
+//     icon: "Twitter",
+//   },
+// ];
 
 const Footer = () => {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  // const [email, setEmail] = useState("");
+  // const [submitted, setSubmitted] = useState(false);
 
-  const handleSubscribe = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  // const handleSubscribe = (event: React.FormEvent<HTMLFormElement>) => {
+  //   event.preventDefault();
 
-    if (!email.trim()) return;
+  //   if (!email.trim()) return;
 
-    // Connect this to your newsletter API or backend.
-    setSubmitted(true);
-    setEmail("");
-  };
+  //   // Connect this to your newsletter API or backend.
+  //   setSubmitted(true);
+  //   setEmail("");
+  // };
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-page">
@@ -100,7 +93,7 @@ const Footer = () => {
             </p>
 
             {/* Newsletter */}
-            <div className="mt-9">
+            {/* <div className="mt-9">
               <h3 className="text-sm font-semibold text-content">
                 Stay ahead of the conversation.
               </h3>
@@ -144,7 +137,7 @@ const Footer = () => {
                   Thanks for subscribing.
                 </p>
               )}
-            </div>
+            </div> */}
           </div>
 
           {/* Navigation columns */}
@@ -177,7 +170,7 @@ const Footer = () => {
         </div>
 
         {/* Contact strip */}
-        <div className="flex flex-col gap-6 border-y border-line py-7 md:flex-row md:items-center md:justify-between">
+        {/* <div className="flex flex-col gap-6 border-y border-line py-7 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <a
               href="mailto:hello@getyourleads.com"
@@ -203,12 +196,11 @@ const Footer = () => {
                 aria-label={label}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-panel text-content-secondary transition-all duration-300 hover:-translate-y-1 hover:border-line-brand hover:bg-panel-hover hover:text-content"
               >
-                {/* Add type  */}
                 <ChevronRight size={17} />
               </a>
             ))}
           </div>
-        </div>
+        </div> */}
 
         {/* Bottom bar */}
         <div className="flex flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between">

@@ -1,11 +1,17 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, MessageCircle, Clock3 } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, Clock3, Phone } from "lucide-react";
 
 const contactDetails = [
   {
+    icon: Phone,
+    label: "Phone",
+    value: "+91-8618549338",
+    href: "mailto:YOUR_EMAIL_ADDRESS",
+  },
+  {
     icon: Mail,
     label: "Email us",
-    value: "Your support email",
+    value: "srinivasan@getyourleads.biz",
     href: "mailto:YOUR_EMAIL_ADDRESS",
   },
   {
@@ -136,7 +142,7 @@ const Contact = () => {
                 aria-label="GetYourLeads on LinkedIn"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-page text-content-secondary transition-all hover:border-line-brand hover:text-content"
               >
-                {/* <Linkedin size={17} /> */}
+                <ArrowUpRight size={17} />
               </a>
             </div>
           </motion.div>
@@ -151,7 +157,7 @@ const Contact = () => {
           >
             <div className="mb-8">
               <h3 className="text-xl font-semibold text-content">
-                Tell us about your project
+                Send us your enquiry
               </h3>
               <p className="mt-2 text-sm text-content-secondary">
                 Fill in the details below and we'll get back to you.

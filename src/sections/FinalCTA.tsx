@@ -59,43 +59,43 @@ function MagneticLink({
   );
 }
 
-function ConnectionVisual() {
-  return (
-    <svg
-      className="cta-connection-visual"
-      viewBox="0 0 900 420"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M30 300 L190 210 L340 270 L510 115 L680 190 L870 65"
-        className="cta-connection-line"
-      />
-      <path
-        d="M90 80 L250 155 L390 65 L560 220 L750 300"
-        className="cta-connection-line cta-connection-line-secondary"
-      />
-      {[
-        [30, 300],
-        [190, 210],
-        [340, 270],
-        [510, 115],
-        [680, 190],
-        [870, 65],
-        [90, 80],
-        [250, 155],
-        [390, 65],
-        [560, 220],
-        [750, 300],
-      ].map(([cx, cy], index) => (
-        <g key={index}>
-          <circle cx={cx} cy={cy} r="9" className="cta-node-halo" />
-          <circle cx={cx} cy={cy} r="3.5" className="cta-node" />
-        </g>
-      ))}
-    </svg>
-  );
-}
+// function ConnectionVisual() {
+//   return (
+//     <svg
+//       className="cta-connection-visual"
+//       viewBox="0 0 900 420"
+//       fill="none"
+//       aria-hidden="true"
+//     >
+//       <path
+//         d="M30 300 L190 210 L340 270 L510 115 L680 190 L870 65"
+//         className="cta-connection-line"
+//       />
+//       <path
+//         d="M90 80 L250 155 L390 65 L560 220 L750 300"
+//         className="cta-connection-line cta-connection-line-secondary"
+//       />
+//       {[
+//         [30, 300],
+//         [190, 210],
+//         [340, 270],
+//         [510, 115],
+//         [680, 190],
+//         [870, 65],
+//         [90, 80],
+//         [250, 155],
+//         [390, 65],
+//         [560, 220],
+//         [750, 300],
+//       ].map(([cx, cy], index) => (
+//         <g key={index}>
+//           <circle cx={cx} cy={cy} r="9" className="cta-node-halo" />
+//           <circle cx={cx} cy={cy} r="3.5" className="cta-node" />
+//         </g>
+//       ))}
+//     </svg>
+//   );
+// }
 
 export default function CTASection() {
   const containerRef = useRef<HTMLElement>(null);
@@ -140,7 +140,7 @@ export default function CTASection() {
         aria-hidden="true"
       />
 
-      <ConnectionVisual />
+      {/* <ConnectionVisual /> */}
 
       <div className="cta-content">
         <motion.div
@@ -156,22 +156,20 @@ export default function CTASection() {
 
         <h2 className="cta-heading">
           {words.map((word, index) => (
-            <span className="cta-word-mask" key={`${word}-${index}`}>
-              <motion.span
-                className="cta-word"
-                initial={reduceMotion ? false : { y: "110%", opacity: 0 }}
-                whileInView={{ y: "0%", opacity: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.65,
-                  delay: reduceMotion ? 0 : index * 0.055,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
-                {word}
-                {index !== words.length - 1 && <>&nbsp;</>}
-              </motion.span>
-            </span>
+            <motion.span
+              className="cta-word"
+              initial={reduceMotion ? false : { y: "110%", opacity: 0 }}
+              whileInView={{ y: "0%", opacity: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.65,
+                delay: reduceMotion ? 0 : index * 0.055,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              {word}
+              {index !== words.length - 1 && <>&nbsp;</>}
+            </motion.span>
           ))}
         </h2>
 

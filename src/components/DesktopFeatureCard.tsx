@@ -43,6 +43,9 @@ const DesktopFeatureCard = ({
         duration: 0.45,
         ease: [0.22, 1, 0.36, 1],
       }}
+      style={{
+        backgroundImage: `url("${feature.banner}")`,
+      }}
     >
       {/* Card overlay */}
       {/* <div className="absolute inset-0 bg-[#2424243c]"></div> */}
@@ -81,7 +84,7 @@ const DesktopFeatureCard = ({
           {isInView && (
             <motion.div
               key={feature.id}
-              className="relative z-10 w-full max-w-[490px]"
+              className="relative z-10 w-full max-w-[600px]"
               initial={{
                 opacity: 0,
                 y: 20,

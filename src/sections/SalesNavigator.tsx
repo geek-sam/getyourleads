@@ -36,7 +36,10 @@ export default function SalesNavigatorLicense({
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="sn-eyebrow">Extend your outreach</span>
+          <span className="mb-4 inline-flex uppercase items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 font-ui text-xs font-bold tracking-wider text-content-secondary">
+            <span className="h-2 w-2 rounded-full bg-brand" />
+            Extend your outreach
+          </span>
           <h2>
             Sales Navigator.
             <span> Ready when you are.</span>
@@ -87,7 +90,7 @@ export default function SalesNavigatorLicense({
             </div>
 
             <p className="sn-description">
-              I will provide LinkedIn Sales Navigator subscription activated on
+              We will provide LinkedIn Sales Navigator subscription activated on
               your LinkedIn account with each licence valid for 28 days.
             </p>
 
