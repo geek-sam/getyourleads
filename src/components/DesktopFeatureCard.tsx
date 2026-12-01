@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
-import { Check } from "lucide-react";
 import type { features } from "../data/dataConfig";
 import FeatureDemo from "./FeatureDemo";
 
@@ -20,7 +19,7 @@ const DesktopFeatureCard = ({
     once: false,
   });
 
-  const Icon = feature.icon;
+  // const Icon = feature.icon;
 
   useEffect(() => {
     if (isInView) {
@@ -34,7 +33,7 @@ const DesktopFeatureCard = ({
         localRef.current = node;
         cardRef(node);
       }}
-      className="feature-scroll-card flex min-h-[600px] flex-col overflow-hidden rounded-[var(--radius-3xl)] border border-line feature-card-body"
+      className="feature-scroll-card flex min-h-[600px] flex-col overflow-hidden rounded-sm border border-line feature-card-body"
       initial={{ opacity: 0.65, y: 25 }}
       animate={{
         opacity: isInView ? 1 : 0.65,
@@ -48,22 +47,22 @@ const DesktopFeatureCard = ({
       {/* Card overlay */}
       {/* <div className="absolute inset-0 bg-[#2424243c]"></div> */}
       {/* Card heading */}
-      <div className="flex items-start justify-between gap-4 border-b border-line-subtle p-6 md:p-8 bg-panel">
+      <div className="flex items-start justify-between gap-4 p-6 md:p-8 ">
         <div className="flex items-start gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+          {/* <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
             <Icon size={23} strokeWidth={1.8} />
-          </span>
+          </span> */}
 
           <div>
             <span className="font-mono text-[10px] font-bold tracking-wider text-brand">
               FEATURE / {feature.number}
             </span>
 
-            <h3 className="mt-1 font-display text-xl font-bold leading-tight text-content md:text-2xl">
+            <h3 className="mt-1 font-display text-xl font-bold leading-tight text-content-inverse md:text-2xl">
               {feature.title}
             </h3>
 
-            <p className="mt-2 max-w-xl font-ui text-sm leading-relaxed text-content-secondary">
+            <p className="mt-2 max-w-xl font-ui text-sm leading-relaxed text-content-inverse">
               {feature.description}
             </p>
           </div>
@@ -106,22 +105,6 @@ const DesktopFeatureCard = ({
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-
-      {/* Card footer */}
-      <div className="flex items-center justify-between gap-3 border-t border-line-subtle px-6 py-4 md:px-8 bg-accent">
-        <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-positive-soft text-positive">
-            <Check size={13} />
-          </span>
-          <span className="font-ui text-xs font-semibold text-white">
-            {feature.tag}
-          </span>
-        </div>
-
-        <span className="font-mono text-[10px] text-white">
-          {feature.number} / 09
-        </span>
       </div>
     </motion.article>
   );

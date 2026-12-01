@@ -90,7 +90,7 @@ const MetricsSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="metrics-section relative overflow-hidden bg-page px-page-x py-section"
+      className="metrics-section relative overflow-hidden bg-page px-page-x pt-section next-section"
     >
       <div className="mx-auto w-full max-w-[var(--container-2xl)]">
         {/* Section heading */}

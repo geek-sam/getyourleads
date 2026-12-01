@@ -58,7 +58,7 @@ const FeatureDemo = ({ id }: { id: string }) => {
               <span className="demo-filter-count">3 filters</span>
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-2 px-4">
               {["LinkedIn", "Keywords", "CSV Import"].map((source, i) => (
                 <motion.div
                   key={source}

@@ -129,7 +129,7 @@ export default function CTASection() {
       onMouseLeave={handlePointerLeave}
     >
       <div className="cta-background" aria-hidden="true" />
-      <div className="cta-grid-pattern" aria-hidden="true" />
+      {/* <div className="cta-grid-pattern" aria-hidden="true" /> */}
 
       <motion.div
         className="cta-cursor-glow"

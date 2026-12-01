@@ -44,8 +44,8 @@
   ========================================= */
 
   --color-text-primary: #17211c;
-  --color-text-secondary: #53645a;
-  --color-text-tertiary: #78877e;
+  --color-text-secondary: #535c64;
+  --color-text-tertiary: #788087;
   --color-text-muted: #9aa69f;
   --color-text-inverse: #ffffff;
 
@@ -580,25 +580,64 @@
   }
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(var(--color-border-subtle) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px);
+/* =========================================
+   HERO SCROLL ANIMATION    
+========================================= */
 
-  background-size: 64px 64px;
+/* Parent */
+/* Parent must contain the entire page */
+.page-stack {
+  position: relative;
+  isolation: isolate;
+}
 
-  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+/* Controls how long the hero animation runs */
+.hero-scroll-track {
+  position: absolute;
+  top: 0;
+  left: 0;
 
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+
+  pointer-events: none;
 }
 
 .hero-section {
   position: relative;
   isolation: isolate;
-  min-height: 1250px;
-  overflow: clip;
+
+  height: 300vh;
+  min-height: 2000px;
+
+  z-index: var(--z-base);
   background: var(--color-bg);
-  padding: 0 var(--page-padding-x);
+}
+
+/* =========================================
+   STICKY HERO VIEWPORT
+========================================= */
+.hero-sticky-stage {
+  position: sticky;
+  top: 0;
+
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--color-bg);
+}
+
+/* Next sections cover the pinned hero */
+.sections-overlay {
+  position: relative;
+  z-index: 2;
+
+  background: var(--color-bg);
 }
 
 /* =========================================
@@ -607,30 +646,32 @@
 
 .hero-background {
   position: absolute;
-  inset: 0;
+  inset: -150px 0 0;
   z-index: -2;
   pointer-events: none;
+  will-change: transform;
 }
 
 .hero-background-image {
   position: absolute;
   inset: 0;
+  min-height: 220vh;
+
   background-image: url("/images/hero-landscape.png");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
-  background-attachment: fixed;
 }
 
 .hero-background-overlay {
   position: absolute;
   inset: 0;
+  /* background: linear-gradient(to bottom, #1a71a07c, #0000000f); */
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--color-bg) 8%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg) 25%, transparent) 35%,
-    color-mix(in srgb, var(--color-bg) 78%, transparent) 75%,
-    var(--color-bg) 100%
+    rgba(23, 33, 28, 0.06) 0%,
+    transparent 45%,
+    rgba(23, 33, 28, 0.08) 100%
   );
 }
 
@@ -641,10 +682,13 @@
 .hero-content {
   position: relative;
   z-index: 2;
+
   width: 100%;
   max-width: var(--container-2xl);
+  height: 100%;
+
   margin-inline: auto;
-  padding-top: clamp(9rem, 13vw, 10rem);
+  padding: clamp(7rem, 11vh, 10rem) var(--page-padding-x) 0;
   text-align: center;
   will-change: transform, opacity;
 }
@@ -661,7 +705,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  padding: 10px 17px;
+  padding: 8px 16px;
   margin-bottom: var(--space-8);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
@@ -677,7 +721,7 @@
 .hero-eyebrow-dot {
   width: 8px;
   height: 8px;
-  flex-shrink: 0;
+  /* flex-shrink: 0; */
   border-radius: var(--radius-full);
   background: var(--color-secondary);
   box-shadow: 0 0 12px var(--color-secondary);
@@ -689,9 +733,9 @@
 .hero-heading {
   max-width: 1000px;
   margin: 0 auto;
-  color: var(--color-text-primary);
+  color: var(--color-text-inverse);
   font-family: var(--font-primary);
-  font-size: clamp(3.2rem, 6vw, 4.5rem);
+  font-size: clamp(3.2rem, 6vw, 4rem);
   font-weight: var(--font-extrabold);
   line-height: 0.99;
   letter-spacing: var(--tracking-tight);
@@ -729,9 +773,9 @@
 .hero-description {
   max-width: 650px;
   margin: var(--space-8) auto 0;
-  color: var(--color-text-secondary);
+  color: var(--color-text-inverse);
   font-family: var(--font-secondary);
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-size: clamp(1rem, 1.4vw, 1rem);
   font-weight: var(--font-medium);
   line-height: var(--leading-relaxed);
 }
@@ -803,9 +847,8 @@
   position: relative;
   z-index: 3;
   width: min(100%, 1100px);
-  margin: clamp(4rem, 7vw, 6rem) auto 0;
-  perspective: 1000px;
-  transform-style: preserve-3d;
+  margin: 1rem auto 0;
+  transform-origin: center center;
   will-change: transform;
 }
 
@@ -818,9 +861,7 @@
   background: var(--glass-background);
   backdrop-filter: blur(var(--glass-blur));
   box-shadow: var(--shadow-ambient);
-  transform-style: preserve-3d;
   overflow: hidden;
-  will-change: transform;
 }
 
 .hero-dashboard-image {
@@ -838,12 +879,12 @@
 ========================================= */
 
 .hero-foreground {
-  position: fixed;
+  position: absolute;
   z-index: 4;
   left: 0;
-  bottom: -250px;
+  bottom: -480;
   width: 100%;
-  height: 500px;
+  height: 100%;
   pointer-events: none;
   overflow: hidden;
   will-change: transform;
@@ -852,7 +893,7 @@
 .hero-foreground img {
   position: absolute;
   left: 0;
-  bottom: -1px;
+  bottom: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -860,31 +901,20 @@
 }
 
 /* =========================================
-   SCROLL INDICATOR
+   STATISTICS SECTION OVERLAP
 ========================================= */
 
-.hero-scroll-indicator {
-  position: absolute;
+.next-section {
+  position: relative;
   z-index: 5;
-  left: 50%;
-  bottom: 32px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transform: translateX(-50%);
-  color: var(--color-text-secondary);
-  font-family: var(--font-secondary);
-  font-size: var(--text-xs);
-  font-weight: var(--font-semibold);
-  white-space: nowrap;
-}
 
-.hero-scroll-indicator span {
-  width: 7px;
-  height: 7px;
-  border-radius: var(--radius-full);
-  background: var(--color-primary);
-  animation: pulse-soft 1.8s ease-in-out infinite;
+  /* Starts entering after the animation phase */
+  margin-top: -100vh;
+  margin-top: -100svh;
+
+  background: var(--color-bg);
+
+  border-radius: var(--radius-3xl) var(--radius-3xl) 0 0;
 }
 
 /* =========================================
@@ -892,9 +922,9 @@
 ========================================= */
 
 @media (max-width: 1024px) {
-  .hero-section {
+  /* .hero-section {
     min-height: 1200px;
-  }
+  } */
 
   .hero-content {
     padding-top: 9rem;
@@ -908,9 +938,9 @@
     width: 95%;
   }
 
-  .hero-foreground {
+  /* .hero-foreground {
     height: 360px;
-  }
+  } */
 }
 
 /* =========================================
@@ -1187,7 +1217,7 @@
 }
 
 .feature-card-body {
-  background-image: url("/images/hero-landscape1.png");
+  background-image: url("/images/hero-landscape.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1945,19 +1975,20 @@ PRODUCT DEMO AREA
 .feature-list-item {
   min-height: 30px;
   cursor: pointer;
+  color: var(--color-content);
   transition:
     background var(--transition-normal),
     border-color var(--transition-normal),
     transform var(--transition-normal);
 }
 
-.feature-list-item:hover {
+/* .feature-list-item:hover {
   border-color: var(--color-border-brand);
-}
+} */
 
 .feature-list-item-active {
-  border-color: var(--color-border-brand);
-  background: var(--color-primary-soft);
+  border-color: var(--color-brand);
+  /* background: var(--color-brand-soft); */
   /* box-shadow: inset 3px 0 0 var(--color-primary); */
 }
 
@@ -3179,7 +3210,7 @@ PRODUCT DEMO AREA
       var(--color-content)
     );
   background-size: 140% 140%;
-  animation: cta-gradient-shift 18s ease-in-out infinite alternate;
+  /* animation: cta-gradient-shift 18s ease-in-out infinite alternate; */
 }
 
 @keyframes cta-gradient-shift {

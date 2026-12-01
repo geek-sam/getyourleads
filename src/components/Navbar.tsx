@@ -120,35 +120,7 @@ const Navbar = () => {
             "
             aria-label="GetYourLeads Home"
           >
-            <span
-              className="
-                text-xl font-extrabold tracking-[-0.07em]
-                text-brand
-                transition-transform duration-300
-                group-hover:scale-[1.03]
-              "
-            >
-              //
-            </span>
-
-            <span
-              className="
-                text-[13px] font-extrabold
-                tracking-[-0.055em]
-                text-content
-              "
-            >
-              GETYOURLEADS
-            </span>
-
-            <span
-              className="
-                absolute -bottom-1 left-0
-                h-px w-0 bg-brand
-                transition-all duration-300
-                group-hover:w-full
-              "
-            />
+            <img src="/logo.png" alt="Logo" className="h-12 w-auto" />
           </a>
 
           {/* Desktop Navigation */}
@@ -164,7 +136,7 @@ const Navbar = () => {
                 href={link.href}
                 className={`
                   group relative py-2
-                  text-sm font-medium
+                  text-base font-medium
                   transition-colors duration-300
                   hover:text-content
                   ${
@@ -172,6 +144,7 @@ const Navbar = () => {
                       ? "text-content"
                       : "text-content-secondary"
                   }
+                  ${!isScrolled ? "text-white" : "text-content"}
                 `}
               >
                 {link.label}
@@ -201,12 +174,13 @@ const Navbar = () => {
           >
             <a
               href="/login"
-              className="
-                text-sm font-medium
+              className={`
+                text-base font-medium
                 text-content-secondary
                 transition-colors duration-300
                 hover:text-content
-              "
+                ${!isScrolled ? "text-white" : "text-content"}
+              `}
             >
               Sign In
             </a>
@@ -218,7 +192,7 @@ const Navbar = () => {
                 rounded-full
                 bg-content text-content-inverse
                 px-6 py-2.5
-                text-sm font-semibold
+                text-base font-semibold
                 transition-all duration-300
                 hover:-translate-y-0.5
                 hover:shadow-brand
