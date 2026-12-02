@@ -82,7 +82,7 @@
 
   --gradient-brand: linear-gradient(135deg, #7c46f1 0%, #a259ff 100%);
 
-  --gradient-accent: linear-gradient(135deg, #168b5a 0%, #42b982 100%);
+  --gradient-accent: linear-gradient(135deg, #5222aa 0%, #7642b9 100%);
 
   --gradient-background: linear-gradient(135deg, #ffffff 0%, #f2f6f3 100%);
 
@@ -100,13 +100,13 @@
      SHADOWS
   ========================================= */
 
-  --shadow-card: 0 4px 20px rgba(23, 33, 28, 0.045);
+  --shadow-card: 0 4px 20px rgba(27, 23, 33, 0.045);
 
-  --shadow-card-hover: 0 12px 36px rgba(23, 33, 28, 0.09);
+  --shadow-card-hover: 0 12px 36px rgba(26, 23, 33, 0.09);
 
-  --shadow-brand: 0 8px 24px rgba(240, 47, 69, 0.18);
+  --shadow-brand: 0 8px 24px rgba(105, 47, 240, 0.18);
 
-  --shadow-ambient: 0 20px 70px rgba(23, 33, 28, 0.07);
+  --shadow-ambient: 0 20px 70px rgba(27, 23, 33, 0.07);
 
   /* -----------------------------------------
      08. TYPOGRAPHY
