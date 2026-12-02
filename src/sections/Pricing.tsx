@@ -256,24 +256,23 @@ export default function PricingSection({
   };
 
   return (
-    <section id="pricing" className="pricing-section py-20">
-      <div className="mx-auto w-full max-w-[var(--container-2xl)]">
+    <section
+      id="pricing"
+      className="pricing-section relative z-10 bg-page-secondary px-page-x py-section"
+    >
+      <div className="mx-auto w-full max-w-[var(--container-xl)]">
         <motion.div
-          className="pricing-heading mx-auto mb-16 max-w-2xl text-center md:mb-20"
+          className="mb-16  md:mb-20"
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="mb-4 inline-flex uppercase items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 font-ui text-xs font-bold tracking-wider text-content-secondary">
-            <span className="h-2 w-2 rounded-full bg-brand" />
-            Simple, transparent pricing
-          </span>
-          <h2>
-            Choose a plan <br />
-            <span className="text-brand"> that matches your ambition.</span>
+          <h2 className="mt-5 font-display text-2xl font-semibold leading-tight tracking-tight text-content sm:text-3xl md:text-5xl">
+            Choose a plan that
+            <br /> matches your ambition.
           </h2>
-          <p>
+          <p className="mt-5 max-w-md font-ui font-light text-lg leading-relaxed text-content-secondary">
             Every plan runs with AI-driven personalized messaging & replies —
             outreach volume scales with your plan, and how long you lock in the
             rate.

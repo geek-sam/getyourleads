@@ -43,14 +43,8 @@ const Contact = () => {
           transition={{ duration: 0.65 }}
           className="mb-14 max-w-2xl"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-content-secondary">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Contact us
-          </span>
-
-          <h2 className="mt-6 text-3xl font-semibold leading-tight tracking-tight text-content sm:text-4xl lg:text-5xl">
-            Let's make your next{" "}
-            <span className="text-gradient">growth move.</span>
+          <h2 className="mt-5 font-display text-2xl font-semibold leading-tight tracking-tight text-content sm:text-3xl md:text-5xl">
+            Let's make your next <span className="">growth move.</span>
           </h2>
 
           <p className="mt-5 max-w-xl text-base leading-7 text-content-secondary">
@@ -67,7 +61,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7 }}
-            className="flex flex-col justify-between rounded-section border border-line bg-panel p-7 sm:p-9 lg:p-10"
+            className="flex flex-col justify-between rounded-md border border-line bg-panel p-7 sm:p-9 lg:p-10"
           >
             <div>
               <h3 className="text-2xl font-semibold tracking-tight text-content">
@@ -90,7 +84,7 @@ const Contact = () => {
                       href={detail.href}
                       className="group flex items-start gap-4"
                     >
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-panel-elevated text-accent transition-colors group-hover:border-line-brand">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-line bg-panel-elevated text-brand transition-colors group-hover:border-line-brand">
                         <Icon size={19} />
                       </span>
 
@@ -113,9 +107,9 @@ const Contact = () => {
             </div>
 
             {/* Response information */}
-            <div className="mt-12 rounded-card border border-line bg-page/70 p-5">
+            <div className="mt-12 rounded-md border border-line bg-page/70 p-5">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-brand/10 text-brand">
                   <Clock3 size={18} />
                 </span>
 
@@ -153,7 +147,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="rounded-section border border-line bg-panel p-7 shadow-card sm:p-9 lg:p-10"
+            className="rounded-md border border-line bg-panel p-7 shadow-card sm:p-9 lg:p-10"
           >
             <div className="mb-8">
               <h3 className="text-xl font-semibold text-content">

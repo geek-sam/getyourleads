@@ -19,7 +19,7 @@ export const features = [
       "Build target lists straight from LinkedIn filters, keyword search, or a CSV/spreadsheet import.",
     icon: Search,
     tag: "Find the right people",
-    banner: "/images/feature-1.jpg",
+    banner: "/images/feature-01.webp",
   },
   {
     id: "engagement",
@@ -29,7 +29,7 @@ export const features = [
       "Pull clean lead lists directly from post interactions — who liked or commented, and what they said.",
     icon: MousePointerClick,
     tag: "Turn engagement into leads",
-    banner: "/images/feature-2.jpg",
+    banner: "/images/feature-02.webp",
   },
   {
     id: "scanning",
@@ -39,7 +39,7 @@ export const features = [
       "The AI reads job history and company background to write a tailored opening pitch and follow-ups.",
     icon: ScanSearch,
     tag: "Personalized conversations",
-    banner: "/images/feature-3.jpg",
+    banner: "/images/feature-03.webp",
   },
   {
     id: "replies",
@@ -49,7 +49,7 @@ export const features = [
       "Most tools stop the moment a prospect replies. Our AI agents, trained on your own pitch, keep going.",
     icon: MessageSquareText,
     tag: "Conversations that continue",
-    banner: "/images/feature-4.jpg",
+    banner: "/images/feature-04.webp",
   },
   {
     id: "inbox",
@@ -59,7 +59,7 @@ export const features = [
       "Every conversation across every LinkedIn account you run, in one place — no swapping tabs or logins.",
     icon: Inbox,
     tag: "Everything in one place",
-    banner: "/images/feature-5.jpg",
+    banner: "/images/feature-05.webp",
   },
   {
     id: "cloud",
@@ -69,7 +69,7 @@ export const features = [
       "Runs through cloud automation, not a browser extension — meaningfully safer against LinkedIn bans.",
     icon: Cloud,
     tag: "Always-on infrastructure",
-    banner: "/images/feature-6.jpg",
+    banner: "/images/feature-06.webp",
   },
   {
     id: "booking",
@@ -79,7 +79,7 @@ export const features = [
       "Qualified leads get funneled straight into your synced calendar — zero-touch pipeline generation.",
     icon: CalendarCheck,
     tag: "From reply to meeting",
-    banner: "/images/feature-7.jpg",
+    banner: "/images/feature-07.webp",
   },
   {
     id: "throttling",
@@ -89,7 +89,7 @@ export const features = [
       "Alternates profiles and paces out messaging rates to stay within LinkedIn's anti-spam limits.",
     icon: Activity,
     tag: "Controlled activity",
-    banner: "/images/feature-8.jpg",
+    banner: "/images/feature-08.webp",
   },
   {
     id: "analytics",
@@ -99,6 +99,6 @@ export const features = [
       "A clean dashboard tracking live execution: connection sends, acceptance rate, and reply rate.",
     icon: ChartNoAxesCombined,
     tag: "Know what's working",
-    banner: "/images/feature-9.jpg",
+    banner: "/images/feature-09.webp",
   },
 ];

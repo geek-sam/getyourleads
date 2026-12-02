@@ -120,7 +120,11 @@ const Navbar = () => {
             "
             aria-label="GetYourLeads Home"
           >
-            <img src="/logo.png" alt="Logo" className="h-12 w-auto" />
+            <img
+              src={isScrolled ? "/logo-brand.png" : "/logo-white.png"}
+              alt="Logo"
+              className="h-12 w-auto"
+            />
           </a>
 
           {/* Desktop Navigation */}
@@ -187,17 +191,18 @@ const Navbar = () => {
 
             <a
               href="/signup"
-              className="
+              className={`
                 group relative overflow-hidden
-                rounded-full
-                bg-content text-content-inverse
+                rounded-sm
+                ${!isScrolled ? "text-content" : "text-content-inverse"}
                 px-6 py-2.5
-                text-base font-semibold
+                text-base font-medium
                 transition-all duration-300
                 hover:-translate-y-0.5
                 hover:shadow-brand
+                hover:text-content-inverse
                 active:scale-[0.97]
-              "
+                ${!isScrolled ? "bg-page" : "bg-brand"}`}
             >
               <span className="relative z-10">Sign Up</span>
 
@@ -205,7 +210,7 @@ const Navbar = () => {
                 className="
                 absolute inset-0
                 -translate-x-full
-                bg-brand
+                bg-brand-hover
                 transition-transform duration-500
                 group-hover:translate-x-0
               "

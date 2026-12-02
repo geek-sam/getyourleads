@@ -18,7 +18,7 @@ const headline = [
   "LinkedIn.",
 ];
 
-const HeroSection = () => {
+const Hero = () => {
   const heroRef = useRef<HTMLElement>(null);
   const animationTrackRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -42,7 +42,7 @@ const HeroSection = () => {
   // Dashboard moves upward
   const dashboardY = useTransform(scrollYProgress, [0, 1], [0, -460]);
   // Dashboard scales up
-  const dashboardScale = useTransform(scrollYProgress, [0, 1], [0.75, 1]);
+  const dashboardScale = useTransform(scrollYProgress, [0, 0.5], [0.75, 1]);
 
   const foregroundY = useTransform(
     scrollYProgress,
@@ -67,7 +67,7 @@ const HeroSection = () => {
   });
 
   const smoothDashboardY = useSpring(dashboardY, {
-    stiffness: 75,
+    stiffness: 65,
     damping: 25,
     mass: 0.8,
   });
@@ -124,8 +124,18 @@ const HeroSection = () => {
           }}
         >
           <div className="hero-background-image" />
-        </motion.div>
 
+          {/* Foreground - hidden on mobile */}
+          <motion.div
+            className="hero-foreground hidden md:block"
+            style={{
+              y: smoothForegroundY,
+              // opacity: foregroundOpacity,
+            }}
+          >
+            <img src="/images/hero-foreground.webp" alt="" aria-hidden="true" />
+          </motion.div>
+        </motion.div>
         {/* Hero content */}
         <motion.div className="hero-content">
           <motion.div
@@ -144,18 +154,16 @@ const HeroSection = () => {
               y: shouldReduceMotion ? 0 : smoothContentY,
             }}
           >
-            <motion.div className="hero-eyebrow" variants={revealVariants}>
+            {/* <motion.div className="hero-eyebrow" variants={revealVariants}>
               <span className="hero-eyebrow-dot" />
               AI-POWERED LINKEDIN OUTREACH
-            </motion.div>
+            </motion.div> */}
 
             <h1 className="hero-heading">
               {headline.map((word, index) => (
                 <motion.span
                   key={word + index}
-                  className={`hero-word ${
-                    word === "living" ? "hero-highlight" : ""
-                  }`}
+                  className={`hero-word`}
                   variants={revealVariants}
                 >
                   {word}
@@ -231,24 +239,9 @@ const HeroSection = () => {
             </motion.div>
           </motion.div>
         </motion.div>
-
-        {/* Foreground - hidden on mobile */}
-        <motion.div
-          className="hero-foreground hidden md:block"
-          style={{
-            y: smoothForegroundY,
-            // opacity: foregroundOpacity,
-          }}
-        >
-          <img
-            src="/images/hero-foreground-land.png"
-            alt=""
-            aria-hidden="true"
-          />
-        </motion.div>
       </div>
     </section>
   );
 };
 
-export default HeroSection;
+export default Hero;

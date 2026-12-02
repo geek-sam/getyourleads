@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { features } from "../data/dataConfig";
 import MobileFeatureCard from "../components/MobileFeatureCard";
 import DesktopFeatureCard from "../components/DesktopFeatureCard";
@@ -18,7 +18,7 @@ const FeatureSection = () => {
       id="features"
       className="feature-section relative overflow-x-clip bg-page px-page-x py-section"
     >
-      <div className="mx-auto w-full max-w-[var(--container-2xl)]">
+      <div className="mx-auto w-full max-w-[var(--container-xl)]">
         {/* Section heading */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -27,14 +27,14 @@ const FeatureSection = () => {
           transition={{ duration: 0.7 }}
           className="mb-12 max-w-3xl md:mb-16"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 font-ui text-xs font-bold tracking-wider text-content-secondary">
+          {/* <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 font-ui text-xs font-bold tracking-wider text-content-secondary">
             <Sparkles size={14} className="text-brand" />
             EVERYTHING WORKS TOGETHER
-          </span>
+          </span> */}
 
-          <h2 className="mt-6 font-display text-4xl font-extrabold leading-tight tracking-tight text-content md:text-6xl">
+          <h2 className="mt-6 font-display text-4xl font-semibold leading-none tracking-tight text-content md:text-5xl">
             More than outreach.
-            <span className="block text-brand">Your entire growth engine.</span>
+            <span className="block">Your entire growth engine.</span>
           </h2>
 
           <p className="mt-5 max-w-2xl font-ui text-base leading-relaxed text-content-secondary md:text-lg">
@@ -47,9 +47,9 @@ const FeatureSection = () => {
     DESKTOP: STICKY NAV + SCROLL PREVIEWS
 ====================================== */}
 
-        <div className="hidden lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-10 xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-14">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-10 xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-14">
           {/* LEFT: STICKY FEATURE NAVIGATION */}
-          <aside className="feature-sticky-nav sticky top-28 flex flex-col">
+          <aside className="hidden lg:feature-sticky-nav lg:sticky lg:top-28 lg:flex lg:flex-col">
             <div className="mb-5 flex items-center justify-between px-2">
               <span className="font-ui text-base font-bold text-content">
                 Explore features
@@ -80,7 +80,7 @@ const FeatureSection = () => {
                       });
                     }}
                     aria-pressed={isActive}
-                    className={`feature-list-item flex w-full items-center gap-3 border-b px-3 py-3 text-left ${
+                    className={`feature-list-item flex w-full items-center gap-3 border-b px-3 py-2 text-left ${
                       isActive
                         ? "feature-list-item-active "
                         : "border-content-tertiary"
@@ -88,7 +88,7 @@ const FeatureSection = () => {
                   >
                     <span className="min-w-0 flex-1">
                       <span
-                        className={`font-ui text-xs font-bold leading-snug ${isActive ? "text-brand" : "text-content-tertiary"}`}
+                        className={`font-ui text-xs font-medium leading-snug ${isActive ? "text-brand" : "text-content-tertiary"}`}
                       >
                         {feature.title}
                       </span>
@@ -106,29 +106,6 @@ const FeatureSection = () => {
                 );
               })}
             </div>
-
-            {/* Navigation progress */}
-            {/* <div className="mt-6 px-2">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="font-ui text-[10px] text-content-tertiary">
-                  Your growth engine
-                </span>
-
-                <span className="font-mono text-[10px] font-bold text-brand">
-                  {active.number}/09
-                </span>
-              </div>
-
-              <div className="h-1 overflow-hidden rounded-full bg-page-tertiary">
-                <motion.div
-                  className="h-full rounded-full bg-brand"
-                  animate={{
-                    width: `${(Number(active.number) / features.length) * 100}%`,
-                  }}
-                  transition={{ duration: 0.4 }}
-                />
-              </div>
-            </div> */}
           </aside>
 
           {/* RIGHT: SCROLLING PREVIEW CARDS */}
@@ -150,11 +127,11 @@ const FeatureSection = () => {
             MOBILE / TABLET: STACKED CARDS
         ====================================== */}
 
-        <div className="grid grid-cols-1 gap-5 lg:hidden">
+        {/* <div className="grid grid-cols-1 gap-5 lg:hidden">
           {features.map((feature) => (
             <MobileFeatureCard key={feature.id} feature={feature} />
           ))}
-        </div>
+        </div> */}
       </div>
     </section>
   );

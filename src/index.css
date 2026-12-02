@@ -1,4 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap");
+
+@import url("https://use.typekit.net/ewc0eir.css");
 
 @import "tailwindcss";
 
@@ -11,11 +13,11 @@
      BRAND COLORS
   ========================================= */
 
-  --color-primary: #f02f45;
-  --color-primary-hover: #d9233a;
-  --color-primary-active: #bf1c31;
-  --color-primary-soft: #fdecef;
-  --color-primary-muted: #f58b98;
+  --color-primary: #7c46f1;
+  --color-primary-hover: #642cdd;
+  --color-primary-active: #5624c2;
+  --color-primary-soft: #f5ecfd;
+  --color-primary-muted: #aba5ff;
 
   --color-secondary: #399ed4;
   --color-secondary-hover: #2092cf;
@@ -56,7 +58,7 @@
   --color-border: #dce4de;
   --color-border-subtle: #e9eeea;
   --color-border-strong: #c5d0c8;
-  --color-border-brand: rgba(240, 47, 69, 0.35);
+  --color-border-brand: rgba(82, 47, 240, 0.35);
 
   /* =========================================
      STATUS COLORS
@@ -78,13 +80,13 @@
      GRADIENTS
   ========================================= */
 
-  --gradient-brand: linear-gradient(135deg, #f02f45 0%, #ff6475 100%);
+  --gradient-brand: linear-gradient(135deg, #7c46f1 0%, #a259ff 100%);
 
   --gradient-accent: linear-gradient(135deg, #168b5a 0%, #42b982 100%);
 
   --gradient-background: linear-gradient(135deg, #ffffff 0%, #f2f6f3 100%);
 
-  --gradient-text: linear-gradient(100deg, #e72d43 0%, #f36c79 100%);
+  --gradient-text: linear-gradient(100deg, #7c46f1 0%, #a259ff 100%);
 
   /* =========================================
      GLASS SURFACES
@@ -110,8 +112,8 @@
      08. TYPOGRAPHY
   ----------------------------------------- */
 
-  --font-primary: "Bricolage Grotesque", sans-serif;
-  --font-secondary: "Manrope", sans-serif;
+  --font-primary: "DM Sans", sans-serif;
+  --font-secondary: "tt-commons-pro", sans-serif;
   --font-mono: "SFMono-Regular", Consolas, monospace;
 
   --text-xs: 0.75rem;
@@ -169,11 +171,11 @@
   --container-sm: 640px;
   --container-md: 768px;
   --container-lg: 1024px;
-  --container-xl: 1200px;
+  --container-xl: 1300px;
   --container-2xl: 1400px;
 
   --page-padding-x: clamp(1.25rem, 5vw, 5rem);
-  --section-padding-y: clamp(5rem, 10vw, 9rem);
+  --section-padding-y: clamp(4rem, 8vw, 7rem);
 
   --navbar-height: 5rem;
   --navbar-height-scrolled: 4rem;
@@ -442,7 +444,7 @@
     margin: 0;
     background: var(--color-bg);
     color: var(--color-text-primary);
-    font-family: var(--font-primary);
+    font-family: var(--font-secondary);
     font-size: var(--text-base);
     line-height: var(--leading-normal);
     -webkit-font-smoothing: antialiased;
@@ -580,6 +582,20 @@
   }
 }
 
+/* New Hero CSS */
+
+#banner {
+  background-image: url("images/hero-banner.webp");
+  background-size: cover;
+  background-position: top;
+  padding: 180px 0px 96px 0px;
+  color: var(--white);
+}
+
+.container {
+  max-width: 1320px !important;
+}
+
 /* =========================================
    HERO SCROLL ANIMATION    
 ========================================= */
@@ -608,8 +624,8 @@
   position: relative;
   isolation: isolate;
 
-  height: 350vh;
-  min-height: 2000px;
+  height: 400vh;
+  min-height: 3000px;
 
   z-index: var(--z-base);
   background: var(--color-bg);
@@ -623,7 +639,7 @@
   top: 0;
 
   width: 100%;
-  height: 100vh;
+  height: 300vh;
   height: 100svh;
 
   overflow: hidden;
@@ -655,9 +671,9 @@
 .hero-background-image {
   position: absolute;
   inset: 0;
-  min-height: 220vh;
+  min-height: 200vh;
 
-  background-image: url("/images/hero-landscape.png");
+  background-image: url("/images/hero-banner.webp");
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
@@ -688,7 +704,7 @@
   height: 100%;
 
   margin-inline: auto;
-  padding: clamp(7rem, 11vh, 10rem) var(--page-padding-x) 0;
+  padding: clamp(10rem, 11vh, 16rem) var(--page-padding-x) 0;
   text-align: center;
   will-change: transform, opacity;
 }
@@ -735,9 +751,9 @@
   margin: 0 auto;
   color: var(--color-text-inverse);
   font-family: var(--font-primary);
-  font-size: clamp(3.2rem, 6vw, 4rem);
-  font-weight: var(--font-extrabold);
-  line-height: 0.99;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: var(--font-semibold);
+  line-height: 80px;
   letter-spacing: var(--tracking-tight);
   text-wrap: balance;
 }
@@ -794,16 +810,16 @@
 }
 
 .hero-btn {
-  min-height: 58px;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
   padding: 0 30px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   font-family: var(--font-secondary);
   font-size: var(--text-sm);
-  font-weight: var(--font-bold);
+  font-weight: var(--font-regular);
   text-decoration: none;
   transition:
     background var(--transition-normal),
@@ -814,12 +830,14 @@
 
 .hero-btn-primary {
   color: var(--color-text-inverse);
-  background: var(--gradient-brand);
+  background: var(--color-primary);
   box-shadow: var(--shadow-brand);
 }
 
 .hero-btn-primary:hover {
   box-shadow: var(--shadow-primary);
+  background: var(--color-primary-hover);
+  transition: all var(--transition-normal) ease-out;
 }
 
 .hero-btn-secondary {
@@ -846,8 +864,8 @@
 .hero-dashboard-wrap {
   position: relative;
   z-index: 3;
-  width: min(100%, 1100px);
-  margin: 1rem auto 0;
+  width: min(100%, 900px);
+  margin: 2.8rem auto 0;
   transform-origin: center center;
   will-change: transform;
 }
@@ -882,12 +900,13 @@
   position: absolute;
   z-index: 4;
   left: 0;
-  /* bottom: -480; */
+  bottom: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
   overflow: hidden;
   will-change: transform;
+  display: none;
 }
 
 .hero-foreground img {
@@ -909,8 +928,8 @@
   z-index: 5;
 
   /* Starts entering after the animation phase */
-  margin-top: -100vh;
-  margin-top: -100svh;
+  /* margin-top: -100vh;
+  margin-top: -100svh; */
 
   background: var(--color-bg);
 
@@ -1067,7 +1086,7 @@
 ========================================= */
 
 .metrics-card {
-  min-height: 275px;
+  min-height: 100px;
   transform-style: preserve-3d;
   transition:
     border-color var(--transition-normal),
@@ -2044,8 +2063,6 @@ PRODUCT DEMO AREA
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: var(--section-padding-y) var(--page-gutter);
-  background: var(--color-page);
   padding-block: clamp(5rem, 8vw, 8rem);
 }
 
@@ -2056,14 +2073,12 @@ PRODUCT DEMO AREA
 }
 
 .pricing-heading {
-  max-width: 680px;
-  margin: 0 auto 4rem;
-  text-align: center;
+  max-width: 768px;
+  /* margin: 0 auto 4rem; */
 }
 
 .pricing-eyebrow {
   display: inline-flex;
-  align-items: center;
   margin-bottom: 1rem;
   color: var(--color-brand);
   font-family: var(--font-secondary);
@@ -2114,7 +2129,7 @@ PRODUCT DEMO AREA
   min-width: 0;
   padding: 2.5rem 2rem 2rem;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
   background: var(--color-panel);
   transition:
     transform var(--duration-normal) var(--ease-out),
@@ -2186,7 +2201,7 @@ PRODUCT DEMO AREA
   padding: 0.45rem 1.25rem;
   border-radius: var(--radius-full);
   background: var(--color-brand);
-  color: var(--color-on-brand);
+  color: var(--color-content-inverse);
   font-family: var(--font-secondary);
   font-size: var(--text-xs);
   font-weight: 700;
@@ -2240,7 +2255,7 @@ PRODUCT DEMO AREA
 
 .pricing-duration {
   margin: 1.25rem 0 1.75rem;
-  color: var(--color-secondary);
+  color: var(--color-primary);
   font-family: var(--font-secondary);
   font-size: var(--text-sm);
   font-weight: 700;
@@ -2383,7 +2398,7 @@ PRODUCT DEMO AREA
   padding: 0.85rem 1.25rem;
   overflow: hidden;
   border: 1.5px solid var(--color-content);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-content);
   font-family: var(--font-secondary);
@@ -2409,19 +2424,22 @@ PRODUCT DEMO AREA
 .pricing-button-active {
   border-color: var(--color-brand);
   background: var(--color-brand);
-  color: var(--color-on-brand);
+  color: var(--color-content-inverse);
   box-shadow: var(--shadow-brand);
+  font-weight: 500;
 }
 
 .pricing-card-popular .pricing-button {
   border-color: var(--color-brand);
   background: var(--color-brand);
-  color: var(--color-on-brand);
+  color: var(--color-content-inverse);
+  font-weight: 500;
 }
 
 .pricing-card-popular .pricing-button:hover {
   background: var(--color-brand-hover);
   border-color: var(--color-brand-hover);
+  font-weight: 500;
 }
 
 /* =========================================
@@ -2516,8 +2534,6 @@ PRODUCT DEMO AREA
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: var(--section-padding-y) var(--page-gutter);
-  background: var(--color-page);
   padding-block: clamp(5rem, 8vw, 8rem);
 }
 
@@ -2546,7 +2562,7 @@ PRODUCT DEMO AREA
 .sn-eyebrow {
   display: inline-block;
   margin-bottom: 1rem;
-  color: var(--color-secondary);
+  color: var(--color-brand);
   font-family: var(--font-secondary);
   font-size: var(--text-xs);
   font-weight: 800;
@@ -2588,7 +2604,7 @@ PRODUCT DEMO AREA
   margin-inline: auto;
   padding: 2rem;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
   background: var(--color-panel);
   box-shadow: var(--shadow-lg);
   transform-style: preserve-3d;
@@ -2764,7 +2780,7 @@ PRODUCT DEMO AREA
   gap: 0.5rem;
   overflow: hidden;
   border: 1px solid var(--color-content);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   background: var(--color-content);
   color: var(--color-panel);
   font-family: var(--font-secondary);

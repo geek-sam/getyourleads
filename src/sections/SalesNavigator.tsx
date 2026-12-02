@@ -27,24 +27,23 @@ export default function SalesNavigatorLicense({
   const [hovered, setHovered] = useState(false);
 
   return (
-    <section id="sales-navigator-license" className="sn-license-section ">
-      <div className="mx-auto w-full max-w-[var(--container-2xl)]">
+    <section
+      id="sales-navigator-license"
+      className="sn-license-section relative overflow-hidden bg-page-secondary px-page-x py-section"
+    >
+      <div className="mx-auto w-full max-w-[var(--container-xl)]">
         <motion.div
-          className="sn-license-intro"
-          initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+          className="mb-16  md:mb-20"
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="mb-4 inline-flex uppercase items-center gap-2 rounded-full border border-line bg-panel px-4 py-2 font-ui text-xs font-bold tracking-wider text-content-secondary">
-            <span className="h-2 w-2 rounded-full bg-brand" />
-            Extend your outreach
-          </span>
-          <h2>
+          <h2 className="mt-5 font-display text-2xl font-semibold leading-tight tracking-tight text-content sm:text-3xl md:text-5xl">
             Sales Navigator.
-            <span> Ready when you are.</span>
+            <br /> Ready when you are.
           </h2>
-          <p>
+          <p className="mt-5 max-w-md font-ui font-light text-lg leading-relaxed text-content-secondary">
             Add a LinkedIn Sales Navigator licence to your workflow. We activate
             it directly on your LinkedIn account.
           </p>

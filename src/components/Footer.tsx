@@ -61,7 +61,7 @@ const Footer = () => {
   // };
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-page">
+    <footer className="sticky bottom-0 z-0 overflow-hidden border-t border-line bg-page">
       {/* Ambient background */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -right-40 top-0 h-96 w-96 rounded-full bg-brand/10 blur-[130px]" />

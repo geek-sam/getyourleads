@@ -50,34 +50,28 @@ const DesktopFeatureCard = ({
       {/* Card overlay */}
       {/* <div className="absolute inset-0 bg-[#2424243c]"></div> */}
       {/* Card heading */}
-      <div className="flex items-start justify-between gap-4 p-6 md:p-8 ">
+      <div className="flex relative items-start justify-between gap-4 p-6 md:p-8 ">
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-transparent"></div>
         <div className="flex items-start gap-4">
-          {/* <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-            <Icon size={23} strokeWidth={1.8} />
-          </span> */}
-
-          <div>
-            <span className="font-mono text-[10px] font-bold tracking-wider text-brand">
+          {/* overlay from dark top to transperent bottom  */}
+          <div className="relative z-10">
+            <span className="font-mono text-xs font-regular tracking-wider text-[var(--color-primary-muted)]">
               FEATURE / {feature.number}
             </span>
 
-            <h3 className="mt-1 font-display text-xl font-bold leading-tight text-content-inverse md:text-2xl">
+            <h3 className="mt-1 font-display text-xl font-bold leading-tight tracking-tight text-content-inverse md:text-3xl">
               {feature.title}
             </h3>
 
-            <p className="mt-2 max-w-xl font-ui text-sm leading-relaxed text-content-inverse">
+            <p className="mt-2 max-w-xl font-ui font-light text-sm leading-relaxed text-content-inverse">
               {feature.description}
             </p>
           </div>
         </div>
-
-        <span className="hidden shrink-0 rounded-full bg-positive-soft px-3 py-1.5 font-ui text-[10px] font-bold text-positive sm:inline-flex">
-          Product preview
-        </span>
       </div>
 
       {/* Animated demonstration */}
-      <div className="feature-demo-area relative flex flex-1 items-center justify-center overflow-hidden p-6 md:p-10">
+      {/* <div className="feature-demo-area relative flex flex-1 items-center justify-center overflow-hidden p-6 md:p-10">
         <div className="feature-demo-decoration" />
 
         <AnimatePresence mode="wait">
@@ -108,7 +102,7 @@ const DesktopFeatureCard = ({
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </div> */}
     </motion.article>
   );
 };
