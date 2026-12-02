@@ -75,8 +75,8 @@ function MagneticButton({
   const reduceMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 180, damping: 15 });
-  const springY = useSpring(y, { stiffness: 180, damping: 15 });
+  const springX = useSpring(x, { stiffness: 10, damping: 100 });
+  const springY = useSpring(y, { stiffness: 10, damping: 100 });
 
   const handleMove = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (reduceMotion) return;

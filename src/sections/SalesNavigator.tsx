@@ -129,7 +129,7 @@ export default function SalesNavigatorLicense({
               type="button"
               className="sn-buy-button"
               onClick={onBuyNow}
-              whileHover={reduceMotion ? undefined : { scale: 1.015 }}
+              // whileHover={reduceMotion ? undefined : { scale: 1.015 }}
               whileTap={reduceMotion ? undefined : { scale: 0.985 }}
             >
               <span>Buy now</span>

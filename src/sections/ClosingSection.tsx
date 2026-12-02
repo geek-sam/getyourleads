@@ -113,14 +113,14 @@ export default function ClosingSection({
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a
               href="#contact"
-              className="rounded-md bg-[#7c46f1] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#6935d8]"
+              className="rounded-sm min-w-[200px] bg-[#7c46f1] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#6935d8]"
             >
               Request a demo
             </a>
 
             <a
               href="#features"
-              className="rounded-md bg-white px-6 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-100"
+              className="rounded-sm min-w-[200px] bg-white px-6 py-3 text-sm font-medium text-neutral-900 transition hover:bg-neutral-100"
             >
               See it in action
             </a>

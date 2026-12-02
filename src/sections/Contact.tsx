@@ -273,7 +273,7 @@ const Contact = () => {
 
                 <button
                   type="submit"
-                  className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-control bg-brand px-7 py-4 text-sm font-semibold text-content-inverse shadow-brand transition-all duration-300 hover:-translate-y-1 hover:bg-brand-hover"
+                  className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-sm bg-brand px-7 py-4 text-sm font-medium text-content-inverse transition-all duration-300 hover:-translate-y-1 hover:bg-brand-hover"
                 >
                   Send enquiry
                   <ArrowUpRight
