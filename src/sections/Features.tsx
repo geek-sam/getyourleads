@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from "framer-motion";
 
 import { ArrowRight } from "lucide-react";
 import { features } from "../data/dataConfig";
-import MobileFeatureCard from "../components/MobileFeatureCard";
 import DesktopFeatureCard from "../components/DesktopFeatureCard";
 
 const FeatureSection = () => {

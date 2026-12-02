@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import type { features } from "../data/dataConfig";
-import FeatureDemo from "./FeatureDemo";
 
 const DesktopFeatureCard = ({
   feature,

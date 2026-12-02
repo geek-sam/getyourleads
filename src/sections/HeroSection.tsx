@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { heroAssets, heroContent } from "./heroConfig";
+import { heroAssets } from "./heroConfig";
 
 /**
  * Scroll-driven hero.
